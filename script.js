@@ -1,9 +1,27 @@
 /**
  * todo
- * add event listener for each btn click
- * take input for corresponding btn click
+ * done - add event listener for each btn click
+ * done - take input for corresponding btn click
  * if a player get 5 point it wins
+ * - mechanism to track stats
+ * - ui to show stats
+ * Make workable ui
  */
+
+let round = 1, playerScore = 0, botScore = 0, draw = 0;
+
+const roundDiv = document.querySelector("#round");
+const playerDiv = document.querySelector("#player");
+const drawDiv = document.querySelector("#draw");
+const botDiv = document.querySelector("#bot");
+
+
+function showStats() {
+  roundDiv.textContent = "Round: " + round;
+  playerDiv.textContent = "Player: " + playerScore;
+  drawDiv.textContent = "Draw: " + draw;
+  botDiv.textContent = "Bot: " + botScore;
+}
 
 
 function getPlayerChoice(target) {
@@ -45,13 +63,21 @@ function playRound(event) {
   else
     winner = "player";
 
-  return winner;
+  if(winner == "player")
+    playerScore++;
+  else if(winner == "bot")
+    botScore++;
+  else
+    draw++;
+  round++;
+  showStats();
 }
 
 const btnContainer = document.querySelector("#btn-container");
 
 btnContainer.addEventListener("click", playRound);
   
+showStats();
 
 // function playGame() {
 //   /**
@@ -61,24 +87,16 @@ btnContainer.addEventListener("click", playRound);
 //    */
 
 //   const totalRounds = 5;
-//   let round = 0, botScore = 0, playerScore = 0, ties = 0;
-//   let winner;
 
 //   for(let i = 0; i < totalRounds; i++) {
 //     round++;
 //     console.log("Round: " + round);
 //     winner = playRound();
 
-//     if(winner == "player")
-//       playerScore++;
-//     else if(winner == "bot")
-//       botScore++;
-//     else
-//       ties++;
 
 //     console.log("Your score: " + playerScore);
 //     console.log("Bot score: " + botScore);
-//     console.log("Ties: " + ties);
+//     console.log("draw: " + draw);
 //     console.log("\n\n");
 //   }
   
