@@ -1,15 +1,3 @@
-/**
- * todo
- * done - add event listener for each btn click
- * done - take input for corresponding btn click
- * done - mechanism to track stats
- * done - ui to show stats
- * done - show choices made and their results
- * done - if a player get 5 point it wins
- * done - show result after game
- * Make workable ui
- */
-
 let round = 1, playerScore = 0, botScore = 0, draw = 0;
 
 const roundDiv = document.querySelector("#round");
@@ -126,7 +114,6 @@ function playRound(event) {
   if(playerScore == 5 || botScore == 5) {
     showResult(playerScore, botScore);
   }
-
 }
 
 btnContainer.addEventListener("click", playRound);
