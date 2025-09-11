@@ -5,8 +5,8 @@
  * done - mechanism to track stats
  * done - ui to show stats
  * done - show choices made and their results
- * if a player get 5 point it wins
- * show result after game
+ * done - if a player get 5 point it wins
+ * done - show result after game
  * Make workable ui
  */
 
@@ -16,6 +16,7 @@ const roundDiv = document.querySelector("#round");
 const playerDiv = document.querySelector("#player");
 const drawDiv = document.querySelector("#draw");
 const botDiv = document.querySelector("#bot");
+const btnContainer = document.querySelector("#btn-container");
 const previous = document.querySelector("#previous");
 
 
@@ -29,6 +30,7 @@ function showStats() {
 
 function getPlayerChoice(target) {
   // take and returns user input
+
   const id = target.id;
 
   if(id == "rock-btn") 
@@ -82,8 +84,26 @@ function addPrevious(round, playerChoice, botChoice, winner) {
   preChoicesRow.appendChild(preChoicesData4);
 }
 
+function showResult(playerScore, botScore) {
+  roundDiv.style.display = "none";
+  btnContainer.style.display = "none";
+
+  const resultEl = document.createElement("h2");
+  if(playerScore > botScore)
+    resultEl.textContent = "You won!";
+  else
+    resultEl.textContent = "You Lost!";
+  document.querySelector("body").insertBefore(resultEl, previous);
+
+  const btn = document.createElement("button");
+  btn.textContent = "Play Again";
+  btn.addEventListener("click", () => {
+    location.reload();
+  })
+  document.querySelector("body").insertBefore(btn, previous);
+}
+
 function playRound(event) {
-  // calc, show & return result
 
   const playerChoice = getPlayerChoice(event.target);
   const botChoice = getBotChoice();
@@ -100,11 +120,14 @@ function playRound(event) {
     draw++;
 
   round++;
-
+  
   showStats();
-}
 
-const btnContainer = document.querySelector("#btn-container");
+  if(playerScore == 5 || botScore == 5) {
+    showResult(playerScore, botScore);
+  }
+
+}
 
 btnContainer.addEventListener("click", playRound);
   
