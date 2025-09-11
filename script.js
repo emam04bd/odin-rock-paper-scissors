@@ -17,8 +17,6 @@ function showStats() {
 
 
 function getPlayerChoice(target) {
-  // take and returns user input
-
   const id = target.id;
 
   if(id == "rock-btn") 
@@ -30,8 +28,6 @@ function getPlayerChoice(target) {
 }
 
 function getBotChoice() {
-  // return a random choice among rock, paper, scissors
-
   const random = Math.floor(Math.random() * 3);
 
   if(random == 0)
@@ -92,7 +88,6 @@ function showResult(playerScore, botScore) {
 }
 
 function playRound(event) {
-
   const playerChoice = getPlayerChoice(event.target);
   const botChoice = getBotChoice();
 
