@@ -4,7 +4,9 @@
  * done - take input for corresponding btn click
  * done - mechanism to track stats
  * done - ui to show stats
+ * done - show choices made and their results
  * if a player get 5 point it wins
+ * show result after game
  * Make workable ui
  */
 
@@ -14,6 +16,7 @@ const roundDiv = document.querySelector("#round");
 const playerDiv = document.querySelector("#player");
 const drawDiv = document.querySelector("#draw");
 const botDiv = document.querySelector("#bot");
+const previous = document.querySelector("#previous");
 
 
 function showStats() {
@@ -51,11 +54,32 @@ function getBotChoice() {
 
 function calcWinner(playerChoice, botChoice) {
   if(playerChoice === botChoice) 
-    winner = "none";
+    return "draw";
   else if((playerChoice == "rock" && botChoice == "paper") || (playerChoice == "paper" && botChoice == "scissors") || (playerChoice == "scissors" && botChoice == "rock"))
-    winner = "bot";
+    return "bot";
   else
-    winner = "player";
+    return "player";
+}
+
+function addPrevious(round, playerChoice, botChoice, winner) {
+  const preChoicesRow = document.createElement("tr");
+  previous.appendChild(preChoicesRow);
+
+  const preChoicesData1 = document.createElement("td");
+  preChoicesData1.textContent = round;
+  preChoicesRow.appendChild(preChoicesData1);
+
+  const preChoicesData2 = document.createElement("td");
+  preChoicesData2.textContent = playerChoice;
+  preChoicesRow.appendChild(preChoicesData2);
+
+  const preChoicesData3 = document.createElement("td");
+  preChoicesData3.textContent = botChoice;
+  preChoicesRow.appendChild(preChoicesData3);
+  
+  const preChoicesData4 = document.createElement("td");
+  preChoicesData4.textContent = winner;
+  preChoicesRow.appendChild(preChoicesData4);
 }
 
 function playRound(event) {
@@ -66,6 +90,7 @@ function playRound(event) {
 
   let winner = calcWinner(playerChoice, botChoice);
 
+  addPrevious(round, playerChoice, botChoice, winner);
 
   if(winner == "player")
     playerScore++;
@@ -73,7 +98,9 @@ function playRound(event) {
     botScore++;
   else
     draw++;
+
   round++;
+
   showStats();
 }
 
@@ -82,32 +109,3 @@ const btnContainer = document.querySelector("#btn-container");
 btnContainer.addEventListener("click", playRound);
   
 showStats();
-
-// function playGame() {
-//   /**
-//    * play 5 rounds
-//    * show stats
-//    * Declare winner
-//    */
-
-//   const totalRounds = 5;
-
-//   for(let i = 0; i < totalRounds; i++) {
-//     round++;
-//     console.log("Round: " + round);
-//     winner = playRound();
-
-
-//     console.log("Your score: " + playerScore);
-//     console.log("Bot score: " + botScore);
-//     console.log("draw: " + draw);
-//     console.log("\n\n");
-//   }
-  
-//   if(playerScore > botScore)
-//     console.log("You won!");
-//   else if(playerScore < botScore)
-//     console.log("You lost!");
-//   else
-//     console.log("It's a tie!");
-// }
