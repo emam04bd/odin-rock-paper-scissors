@@ -2,9 +2,9 @@
  * todo
  * done - add event listener for each btn click
  * done - take input for corresponding btn click
+ * done - mechanism to track stats
+ * done - ui to show stats
  * if a player get 5 point it wins
- * - mechanism to track stats
- * - ui to show stats
  * Make workable ui
  */
 
@@ -49,19 +49,23 @@ function getBotChoice() {
     return "scissors";
 }
 
-function playRound(event) {
-  // calc, show & return result
-
-  const playerChoice = getPlayerChoice(event.target);
-  const botChoice = getBotChoice();
-  let winner;
-
+function calcWinner(playerChoice, botChoice) {
   if(playerChoice === botChoice) 
     winner = "none";
   else if((playerChoice == "rock" && botChoice == "paper") || (playerChoice == "paper" && botChoice == "scissors") || (playerChoice == "scissors" && botChoice == "rock"))
     winner = "bot";
   else
     winner = "player";
+}
+
+function playRound(event) {
+  // calc, show & return result
+
+  const playerChoice = getPlayerChoice(event.target);
+  const botChoice = getBotChoice();
+
+  let winner = calcWinner(playerChoice, botChoice);
+
 
   if(winner == "player")
     playerScore++;
